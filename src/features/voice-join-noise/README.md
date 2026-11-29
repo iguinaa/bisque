@@ -35,10 +35,11 @@ sudo apt install ffmpeg
 
 ## How it Works
 
-1. **Auto-join**: When the first user joins any voice channel, the bot automatically joins that channel
-2. **Auto-unmute**: The bot automatically unmutes itself when joining (no manual unmuting required!)
-2. **Sound trigger**: When a second user (or more, if configured) joins the channel, the bot plays a joining sound
-4. **Auto-leave**: When the voice channel becomes empty, the bot leaves automatically
+1. **Auto-join**: When the first user joins a voice channel, the bot joins that channel (silently)
+2. **Sound trigger**: Each user who joins after that hears the joining sound
+3. **One channel per server**: Discord allows one voice connection per server, so if the bot is already in another channel it stays there
+4. **Auto-leave**: When the bot's channel becomes empty, the bot leaves
+5. **Recovery**: If the bot is restarted while people are in voice, it joins on the next user join and plays the sound
 
 ## Configuration
 
@@ -48,19 +49,19 @@ Edit `src/features/voice-join-noise/config.js` to customize behavior:
 export const config = {
   // Path to sound file (relative to project root)
   soundFilePath: 'assets/sounds/wow.mp3',
-  
+
   // Delay before leaving empty channel (milliseconds)
   emptyChannelDelay: 0,
-  
+
   // Debounce delay to prevent overlapping sounds (milliseconds)
-  soundDebounceDelay: 1500,
-  
+  soundDebounceDelay: 4000,
+
   // Volume level for joining sound (0.0 to 1.0, where 1.0 is full volume)
   soundVolume: 0.5,
-  
-  // Maximum users before stopping sound playback (0 = no limit)
-  maxUsersForSound: 10,
-  
+
+  // Enable/disable the feature entirely
+  enabled: true,
+
   // Enable debug logging
   debugMode: true
 }
@@ -69,7 +70,7 @@ export const config = {
 ## Commands
 
 - `!voice status` - Check how many channels the bot is monitoring
-- `!voice test` - Test the joining sound (you must be in a voice channel)
+- `!voice test` - Join your voice channel and play the joining sound (you must be in a voice channel)
 
 ## Sound File Requirements
 
@@ -102,7 +103,7 @@ The voice join noise feature now includes smart debouncing to prevent overlappin
 - **Multiple rapid joins**: If several users join within `soundDebounceDelay` milliseconds, only one sound plays
 - **Cooldown tracking**: Each channel has its own cooldown timer
 - **Debug visibility**: Use `!voice status` to see active cooldowns
-- **Configurable timing**: Adjust `soundDebounceDelay` in the config (default: 1500ms)
+- **Configurable timing**: Adjust `soundDebounceDelay` in the config (default: 4000ms)
 
 This prevents audio chaos when multiple people join a voice channel simultaneously while still playing the join sound for every new user individually when they join at different times.
 
