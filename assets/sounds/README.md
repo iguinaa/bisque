@@ -1,6 +1,6 @@
 # Sound Files
 
-This directory contains audio files used by the voice greeter feature.
+This directory contains audio files used by the voice join noise feature.
 
 ## wow.mp3
 The default "wow" anime meme sound. Replace this file with your desired sound.
@@ -12,7 +12,7 @@ The default "wow" anime meme sound. Replace this file with your desired sound.
 
 **To change the sound:**
 1. Replace the `wow.mp3` file in this directory with your desired audio file
-2. OR update the `SOUND_FILE_PATH` constant in `/src/features/voice-greeter.js` to point to a different file
+2. OR update `soundFilePath` in `src/features/voice-join-noise/config.js` to point to a different file
 
 **Popular anime "wow" sound sources:**
 - Search for "anime wow sound effect" on freesound.org
